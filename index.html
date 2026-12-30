@@ -133,13 +133,29 @@ input,select{padding:7px 8px;font-size:.88rem}
 .cd.of{color:#f5c542;border-color:rgba(245,197,66,.7);background:rgba(245,197,66,.12)}
 .cd.td{border-color:#44dfff;box-shadow:0 0 8px rgba(68,223,255,.6)}
 .cd small{display:block;font-size:.62rem;color:#58e8ff}
+
+/* smaller text and icons */
+html{font-size:14px}
+body{font-size:.93rem}
+button{font-size:.84rem;padding:7px 10px}
+input,select{font-size:.84rem;padding:6px 7px}
+.time{font-size:1.9rem}
+h1{font-size:1rem}h2{font-size:.9rem}
+.tabs .tab-icon{font-size:.95rem}.tabs .tab-label{font-size:.64rem}
+.big{font-size:.84rem;padding:7px 14px;min-width:100px}
+.cd{font-size:.82rem;min-height:42px}
+
+/* calmer buttons: glow only on entry and exit */
+button:not(.x):not(.in):not(.out):not(:disabled){animation:none;box-shadow:0 2px 0 var(--sh)}
+.tabs button.on:not(.x){box-shadow:none!important}
+summary{cursor:pointer;padding:4px 0}
+.appname{margin-bottom:10px}
 </style>
 </head>
 <body>
 
 <main>
 <div class="appname">ثبت اضافه‌کاری</div>
-<h1 style="text-align:center">⏱ ثبت ورود، خروج و اضافه‌کاری</h1>
 <div class="bar" id="bar" hidden><b id="who"></b><span class="row"><button id="out2">خروج از حساب</button></span></div>
 
 <div class="card" id="ld" hidden><div class="empty">در حال آماده‌سازی…</div><button id="ldb" hidden style="width:100%">ادامه بدون حساب (ذخیره روی همین دستگاه)</button></div>
@@ -171,8 +187,19 @@ input,select{padding:7px 8px;font-size:.88rem}
   <div class="stat"><b id="mw">۰</b><span>ساعت کارکرد</span></div>
   <div class="stat hl"><b id="mot">۰</b><span>اضافه‌کاری</span></div>
 </div>
+<div id="xper"></div>
 <div hidden><b id="aot"></b><b id="cnt"></b><span id="mmw" hidden><b id="mmoney"></b></span></div></div>
 
+
+
+<div class="card" id="xlast"></div>
+<div style="text-align:center"><button id="gom">➕ ثبت دستی</button></div>
+</div>
+<div class="pg" id="pg-cal" hidden><div class="card"><h2>🗓 تقویم</h2>
+  <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:10px"><button id="cprev">قبلی</button><b id="ctitle"></b><button id="cnext">بعدی</button></div>
+  <div class="cg" id="cgrid"></div><div class="mut" id="csum" style="margin-top:10px"></div>
+  <div class="mut" style="margin-top:6px"><span style="color:#f5c542">طلایی</span>: تعطیل رسمی · <span style="color:#ff7b7b">قرمز</span>: پنجشنبه و جمعه · نقره‌ای: روز عادی. روی هر روز بزنی فرم ثبت همان روز باز می‌شود. تعطیلات مذهبی که تاریخشان هر سال عوض می‌شود در تقویم نیست.</div></div></div>
+<div class="pg" id="pg-set" hidden>
 <div class="card">
   <h2 id="ftitle">ثبت دستی</h2>
   <label>تاریخ شمسی</label>
@@ -180,16 +207,9 @@ input,select{padding:7px 8px;font-size:.88rem}
   <div class="g2"><div><label>نوع شیفت</label><select id="msh"><option value="d">☀️ روزکار</option><option value="n">🌙 شب‌کار</option><option value="l">🏖 مرخصی روزانه</option><option value="h">🎉 تعطیل رسمی</option></select></div><div><label>اضافه‌کاری دستی (اختیاری)</label><input type="time" id="mman"></div></div>
   <div class="g2"><div><label>ورود</label><input type="time" id="mi" value="07:00"></div><div><label>خروج (می‌تواند خالی بماند)</label><input type="time" id="mo" value="19:00"></div></div>
   <div class="g2"><div><label>مرخصی ساعتی (مدت)</label><input type="time" id="mlv"></div><div></div></div>
-  <div class="mut" style="margin-bottom:10px">اگر مرخصی روزانه را انتخاب کنی ورود و خروج لازم نیست. مرخصی ساعتی از کارکرد کم می‌شود تا اشتباهی اضافه‌کاری حساب نشود. اگر اضافه‌کاری دستی بزنی، همان ثبت می‌شود؛ وگرنه خودکار از روی ساعت خروج حساب می‌شود. ورود و خروج را هم می‌توانی خالی بگذاری.</div>
+  <details class="mut" style="margin-bottom:10px"><summary>❔ راهنما</summary>اگر مرخصی روزانه را انتخاب کنی ورود و خروج لازم نیست. مرخصی ساعتی از کارکرد کم می‌شود تا اشتباهی اضافه‌کاری حساب نشود. اگر اضافه‌کاری دستی بزنی، همان ثبت می‌شود؛ وگرنه خودکار از روی ساعت خروج حساب می‌شود. ورود و خروج را هم می‌توانی خالی بگذاری.</details>
   <div class="row"><button class="pri" id="madd">افزودن</button><button id="mcancel" hidden>انصراف</button></div>
 </div>
-
-</div>
-<div class="pg" id="pg-cal" hidden><div class="card"><h2>🗓 تقویم</h2>
-  <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:10px"><button id="cprev">قبلی</button><b id="ctitle"></b><button id="cnext">بعدی</button></div>
-  <div class="cg" id="cgrid"></div><div class="mut" id="csum" style="margin-top:10px"></div>
-  <div class="mut" style="margin-top:6px"><span style="color:#f5c542">طلایی</span>: تعطیل رسمی · <span style="color:#ff7b7b">قرمز</span>: پنجشنبه و جمعه · نقره‌ای: روز عادی. روی هر روز بزنی فرم ثبت همان روز باز می‌شود. تعطیلات مذهبی که تاریخشان هر سال عوض می‌شود در تقویم نیست.</div></div></div>
-<div class="pg" id="pg-set" hidden>
 <div class="card">
   <h2>تنظیمات ساعت</h2>
   <div class="g2">
@@ -454,7 +474,7 @@ $('list').onclick=function(ev){
   var ed=ev.target.closest('[data-ed]'),dl=ev.target.closest('[data-del]');
   if(ed){var e=S.entries.find(function(x){return String(x.id)===ed.dataset.ed});if(e)startEdit(e)}
   if(dl){var did=dl.dataset.del;dlg('این مورد حذف شود؟',false,function(){delEntries(function(x){return String(x.id)===did})})}};
-function startEdit(e){showPg('home');editId=e.id;setPick(e.date);$('mi').value=e.in||'';$('mo').value=e.out||'';$('msh').value=['n','l','h'].indexOf(e.sh)>=0?e.sh:'d';
+function startEdit(e){showPg('set');editId=e.id;setPick(e.date);$('mi').value=e.in||'';$('mo').value=e.out||'';$('msh').value=['n','l','h'].indexOf(e.sh)>=0?e.sh:'d';
   $('mlv').value=e.lv?pad(Math.floor(e.lv/60))+':'+pad(e.lv%60):'';$('mman').value=e.man!=null?pad(Math.floor(e.man/60))+':'+pad(e.man%60):'';
   $('ftitle').textContent='ویرایش مورد انتخاب‌شده';$('madd').textContent='ذخیره تغییرات';$('mcancel').hidden=false;
   try{$('ftitle').scrollIntoView({behavior:'smooth',block:'center'})}catch(x){}}
@@ -554,13 +574,13 @@ function renderCal(){var T=iso2j(todayISO()),y=T[0],m=T[1]+coff,i,d;y+=Math.floo
     h+='<div class="cd'+(OFF[m+'-'+d]?' of':dw>=5?' hl':'')+(iso===td?' td':'')+'" data-iso="'+iso+'">'+fa(d)+(o?'<small>'+hm(o)+'</small>':'')+'</div>'}
   $('cgrid').innerHTML=h;$('ctitle').textContent=MN[m-1]+' '+faS(y);$('csum').textContent='جمع اضافه‌کاری این ماه: '+hm(tot)+' ('+fa(nd)+' روز کاری)'}
 $('cprev').onclick=function(){coff--;renderCal()};$('cnext').onclick=function(){coff++;renderCal()};
-$('cgrid').onclick=function(ev){var c=ev.target.closest('[data-iso]');if(!c)return;showPg('home');resetForm();setPick(c.dataset.iso);try{$('ftitle').scrollIntoView({behavior:'smooth',block:'center'})}catch(x){}toast('تاریخ انتخاب شد؛ نوع شیفت و ساعت‌ها را وارد کن.')};
+$('cgrid').onclick=function(ev){var c=ev.target.closest('[data-iso]');if(!c)return;showPg('set');resetForm();setPick(c.dataset.iso);try{$('ftitle').scrollIntoView({behavior:'smooth',block:'center'})}catch(x){}toast('تاریخ انتخاب شد؛ نوع شیفت و ساعت‌ها را وارد کن.')};
 $('rprev').onclick=function(){roff--;renderReport()};$('rnext').onclick=function(){roff++;renderReport()};
 $('rtab').onclick=function(ev){var b=ev.target.closest('button');if(!b)return;
   var iso=b.dataset.red||b.dataset.rdel||b.dataset.radd,es=S.entries.filter(function(e){return e.date===iso}).sort(function(a,c){return (a.in||'').localeCompare(c.in||'')});
   if(b.dataset.red&&es.length){startEdit(es[0]);if(es.length>1)toast('این روز چند ثبت دارد؛ اولی باز شد.')}
   if(b.dataset.rdel&&es.length)dlg('همه ثبت‌های این روز ('+fa(es.length)+' مورد) حذف شود؟',false,function(){delEntries(function(e){return e.date===iso})});
-  if(b.dataset.radd){showPg('home');resetForm();setPick(iso);try{$('ftitle').scrollIntoView({behavior:'smooth',block:'center'})}catch(x){}toast('تاریخ انتخاب شد؛ نوع شیفت و ساعت‌ها را وارد کن.')}};
+  if(b.dataset.radd){showPg('set');resetForm();setPick(iso);try{$('ftitle').scrollIntoView({behavior:'smooth',block:'center'})}catch(x){}toast('تاریخ انتخاب شد؛ نوع شیفت و ساعت‌ها را وارد کن.')}};
 $('rimg').onclick=function(){var P=period(),R=rowsFor(P.days),W=720,rh=38,H=150+(R.rows.length+1)*rh,c=document.createElement('canvas'),x,F='Vazirmatn,Tahoma,sans-serif',cx=[605,475,393,298,200,85];
   c.width=W*2;c.height=H*2;x=c.getContext('2d');x.scale(2,2);
   function go(){x.fillStyle='#fff';x.fillRect(0,0,W,H);x.direction='rtl';x.textBaseline='middle';
@@ -636,6 +656,15 @@ else claude.use('db').then(function(d){if(LOCAL)return;DB=d;if(!d){localMode();r
   if(ss&&ss.u&&ss.h)return DB.doc('accounts/'+ss.u).get().then(function(s){var a=s.exists?s.data():null;if(a&&a.h===ss.h&&!LOCAL)enter(ss.u,a.name,ss.h)})
 }).catch(function(){localMode()});
 </script>
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}$('gom').onclick=function(){showPg('set');resetForm();window.scrollTo(0,0)};
+
+var R0=render;render=function(){R0();var o=openEntry();$('bin').hidden=!!o;$('bout').hidden=!o;
+var p=pper(0),day=function(x){return Date.parse(x+'T12:00:00Z')/864e5},all=day(p.b)-day(p.a)+1,left=Math.max(0,Math.min(all,day(p.b)-day(todayISO()))),pc=Math.round((all-left)/all*100);
+$('xper').innerHTML='<div style="height:7px;background:var(--bg);border-radius:9px;margin:10px 0 6px"><div style="height:7px;width:'+pc+'%;background:var(--ac);border-radius:9px"></div></div><div class="mut">'+fa(left)+' روز تا پایان دورهٔ حقوق</div>';
+var L=S.entries.slice().sort(function(a,b){return b.date.localeCompare(a.date)||b.id-a.id}).slice(0,3);
+$('xlast').hidden=!L.length;
+$('xlast').innerHTML='<h2>آخرین ثبت‌ها</h2>'+L.map(function(e){return '<div class="item"><div class="d"><b>'+jdate(e.date)+'</b><small>'+(e.sh==='l'?'مرخصی روزانه':e.in?faS(e.in)+' تا '+faS(e.out||'—'):'ثبت دستی')+'</small></div>'+(done(e)?'<span class="badge">'+fmt(ot(e))+' اضافه</span>':'')+'</div>'}).join('')};
+render();
+</script>
 </body>
 </html>
